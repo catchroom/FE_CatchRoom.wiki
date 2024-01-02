@@ -137,3 +137,37 @@ export const useDebounceText = (text: string, delay: number) => {
 ### 5. zod 에러 불가
 
 zod 폼 에러를 인식하지 못하고 있음
+
+![image](https://github.com/catchroom/FE_CatchRoom/assets/107862297/4e65339d-1d8d-4ce6-b0f0-502db2b4c383)
+
+react-hook-form에서는 validation을 submit 전에 할 수 있는 기능이 있다.
+
+특히 에러를 찾을 때 사용할 수 있다.
+
+해당 기능은 다양한 모드를 지원하는데 여기서 문제가 발생했다.
+
+기본 값은 onBlur이다.
+input창이 blur처리될 때 발생한다. 즉 input창에 커서가 계속 가 있으면 에러가 발생하지 않는다. (focus 상태이기 때문에)
+
+따라서 변하는 즉시 error 핸들링을 해줘야 한다면
+
+```javascript
+  const {
+    register,
+    handleSubmit,
+    watch,
+    reset,
+    formState: { errors },
+  } = useForm<FormName>({
+    resolver: zodResolver(nameSchema),
+    mode: 'onChange',
+    defaultValues: {
+      nickname: name,
+    },
+  });
+```
+
+다음과 같이 mode를 `onChange`로 변경해줘야 한다. 이렇게 하면 즉시 error처리를 할 수 있다. 즉 focus된 상태에서도 유효성 검사를 진행할 수 있다. 그러나 성능 면에서 영향을 미칠 수 있다. (모든 검사를 하기 때문에)
+
+
+
