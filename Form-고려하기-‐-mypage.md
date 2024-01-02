@@ -134,7 +134,7 @@ export const useDebounceText = (text: string, delay: number) => {
 ```
 해당 hook에 watch로 받아온 text 값을 넣고, 해당 변수를 useEffect의 의존성 배열에 넣어서 활용.
 
-### 5. zod 에러 불가
+### 5. zod 에러 불가 (해결)
 
 zod 폼 에러를 인식하지 못하고 있음
 
