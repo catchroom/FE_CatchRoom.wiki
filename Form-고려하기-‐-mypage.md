@@ -110,3 +110,26 @@ inputText가 변경될 때마다 함수가 실행, 나머지 함수들을 묶어
 ```
 
 useEffect와 useState를 사용
+
+debounce를 걸기 위해 custom hook 제작.
+watch 자체를 debounce 걸 수 없어서 따로 text를 받는 hook으로 제작
+
+```javascript
+import React, { useEffect } from 'react';
+
+export const useDebounceText = (text: string, delay: number) => {
+  const [debounceText, setDebounceText] = React.useState(text);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebounceText(text);
+    }, delay);
+
+    return () => {
+      clearTimeout(timer);
+    };
+  }, [text, delay]);
+  return debounceText;
+};
+```
+해당 hook에 watch로 받아온 text 값을 넣고, 해당 변수를 useEffect의 의존성 배열에 넣어서 활용.
