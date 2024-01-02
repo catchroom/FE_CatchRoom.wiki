@@ -64,3 +64,24 @@ inputText가 변경될 때마다 함수가 실행, 나머지 함수들을 묶어
 처음 함수만 실행.
 따라서 useEffect 사용 필요
 
+```javascript
+  useEffect(() => {
+    const checkNickname = () => {
+      const notSameNickname = inputText !== name;
+
+      const availableNickname = nameSchema.safeParse({
+        nickname: inputText,
+      }).success;
+
+      return notSameNickname && availableNickname;
+    };
+
+    if (checkNickname()) {
+      console.log('available');
+    } else {
+      console.log('not available');
+    }
+  }, [inputText, name]);
+```
+
+해당 상태를 저장할 useState가 필요.
