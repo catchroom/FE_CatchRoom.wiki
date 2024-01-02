@@ -85,3 +85,28 @@ inputText가 변경될 때마다 함수가 실행, 나머지 함수들을 묶어
 ```
 
 해당 상태를 저장할 useState가 필요.
+
+```javascript
+  const inputText = watch('nickname');
+
+  useEffect(() => {
+    const checkNickname = () => {
+      const notSameNickname = inputText !== name;
+
+      const availableNickname = nameSchema.safeParse({
+        nickname: inputText,
+      }).success;
+
+      return notSameNickname && availableNickname;
+    };
+
+    if (checkNickname()) {
+      console.log('available');
+      setCheckNickname(true);
+    } else {
+      console.log('not available');
+    }
+  }, [inputText, name]);
+```
+
+useEffect와 useState를 사용
