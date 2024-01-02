@@ -27,7 +27,7 @@ zod는 객체를 비교. 따라서
 
 이렇게 해주어야 함.
 
-### 4. 너무 많은 함수 실행 => debounce 필요
+### 4. 너무 많은 함수 실행 => debounce 필요 (해결)
 lodahs-es 사용
 
 ```javascript
